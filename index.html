@@ -1,0 +1,122 @@
+<!-- <?php
+session_start();
+require 'config.php';
+
+?> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Home Buku Tamu</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-primary text-center">
+    <!-- section head start -->
+    <div class="head mt-3">
+        <img style="width: 5rem; height: 5rem; " src="assets/img/logo2.jpeg" alt="">
+        <h2 class="text-white mt-2 mb-4">Buku Tamu <br>Haryaloka Organizer</h2>
+    </div>
+    <!-- section head end -->
+    
+            <div class="card shadow bg-gradient-light" style="width: 85%; justify-content: center; display: flex; margin: auto;">
+                <div class="card-body">
+                    <div class="p-5">
+                        <div class="text-center">
+                            <h1 class="h3 text-grey mb-4">Identitas Pengunjung</h1>
+                        </div>
+                        <form class="user" action="" method="post">
+                             <div class="form-group">
+                                    <input type="text" class="form-control form-control-user" name="nama"
+                                        placeholder="Nama Tamu" required>
+                                </div>
+
+                                 <div class="form-group">
+                                    <input type="text" class="form-control form-control-user" name="alamat"
+                                        placeholder="Alamat" required>
+                                </div>
+
+                                 <div class="form-group">
+                                    <input type="number" class="form-control form-control-user" name="hp"
+                                        placeholder="No HP" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-user btn-block" name="submit">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+       
+<!-- section footer start -->
+ <footer>
+    <div class="link">
+        <p class="text-white mt-4">Design Invitation By <a href="https://www.instagram.com/haryaloka.organizer/" class="text-white" target="_blank">@Haryaloka Organizer</a></p>
+    </div>
+ </footer>
+<!-- section footer end -->
+    
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <!-- sweet alert -->
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- alert input data berhasil -->
+    <?php if(isset($_SESSION['berhasil'])) { ?>
+
+    <script>
+        Swal.fire({
+        title: "<?= $_SESSION['berhasil'] ?>",
+        icon: "success",
+        draggable: true
+        }); 
+    </script>
+
+        
+
+    <?php } ?>
+
+
+
+     <!-- alert input data gagal -->
+    <?php if(isset($_SESSION['gagal'])) { ?>
+
+    <script>
+        Swal.fire({
+        title: "Gagal submit data!",
+        icon: "error",
+        draggable: true
+        }); 
+    </script>
+
+        <?php unset($_SESSION['gagal']); ?>
+        
+    <?php } ?>
+
+</body>
+
+</html>
